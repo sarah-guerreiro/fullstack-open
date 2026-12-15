@@ -1,9 +1,7 @@
 const express = require('express')
-const cors = require('cors')
 const morgan = require('morgan')
 const app = express()
 
-app.use(cors())
 app.use(express.json())
 
 morgan.token('body', (request) => {
@@ -14,6 +12,7 @@ morgan.token('body', (request) => {
 })
 
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
+app.use(express.static('dist'))
 
 let persons = [
     { 
